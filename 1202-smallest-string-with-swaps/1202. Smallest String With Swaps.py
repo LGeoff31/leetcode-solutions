@@ -15,7 +15,7 @@ class Solution:
         # Create the disjoint sets
         for u,v in pairs:
             union(u,v)
-            # print(parent)
+        print(parent)
         index = defaultdict(list)
         characters = defaultdict(list)
         for i in range(len(s)):
