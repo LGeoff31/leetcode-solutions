@@ -20,15 +20,8 @@ class Solution:
         i = 0
         while i < len(visible_lights):
             if visible_lights[i] == 0:
-                if i+1<n and visible_lights[i+1] != 0:
-                    needed_lights += 1
-                    i += 1
-                elif i+1 == n:
-                    i += 1
-                    needed_lights += 1
-                else:
-                    needed_lights += 1
-                    i += 3
+                needed_lights += 1
+                i += 3
             else:
                 i += 1
             
