@@ -1,14 +1,7 @@
 class Solution:
-    def kthDistinct(self, arr: List[str], k: int) -> str:
-        a = Counter(arr)
-        seen = set()
-        j = 0
-        for l in arr:
-            if l not in seen and a[l] == 1:
-                j += 1
-                if k == j:
-                    return l
+    def kthDistinct(self, arr: list[str], k: int) -> str:
+        freq = Counter(arr)
+        distinct_elements = [string for string in arr if freq[string] == 1]
+        if len(distinct_elements) >= k:
+            return distinct_elements[k-1]
         return ""
-
-            
-        
