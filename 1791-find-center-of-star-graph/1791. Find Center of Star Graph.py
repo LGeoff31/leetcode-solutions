@@ -1,11 +1,11 @@
 class Solution:
-    def findCenter(self, edges: List[List[int]]) -> int:
-        dic = defaultdict(list)
-        n = len(edges) + 1
+    def findCenter(self, edges: list[list[int]]) -> int:
+        adj = defaultdict(list)
         for u, v in edges:
-            dic[u].append(v)
-            dic[v].append(u)
-        lst = [False] * n
-        for key in dic:
-            if len(dic[key]) == n-1:
-                return key
+            adj[u].append(v)
+            adj[v].append(u)
+
+            if len(adj[u]) > 1:
+                return u
+            if len(adj[v]) > 1:
+                return v
